@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INQ AND ENROLLED FORM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --green:#28a745; --green-dark:#218838; --bg:#f5f5f5; --border:#ddd; }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);font-family:'Poppins',sans-serif;transition:background 0.3s ease;}
+    header{background:var(--green);color:#fff;text-align:center;padding:16px 12px;display:flex;flex-direction: column; justify-content:space-between;align-items:center;padding-left:24px;}
+    header h1{margin:0;font-weight:600;letter-spacing:.5px;font-size:1.5rem;}
+    header p{font-size: 0.8rem; margin: 0; color: #fff; opacity: 0.8;}
+    header button {background: #fff; color: var(--green-dark); padding: 8px 16px; border-radius: 8px; font-weight: 600;}
+    .wrap{max-width:1200px;margin:18px auto;padding:0 12px;}
+
+    /* Modal for Edit/Alert */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .modal-content {
+      background-color: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      max-width: 90%;
+      width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content h3 { margin-top: 0; color: var(--green-dark); }
+    .modal-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      line-height: 1;
+      padding: 5px;
+    }
+    .modal-buttons { margin-top: 15px; display: flex; justify-content: center; gap: 10px; }
+    .modal-buttons button { min-width: 120px; }
+    
+    .modal-input-group {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .modal-input-group label {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .modal-input-group input {
+      width: 80%;
+      text-align: center;
+    }
+
+    .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px;}
+    .card{background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 5px rgba(0,0,0,.06);transition:0.3s;cursor:pointer;}
+    .card:hover{background:#f8f9fa;}
+    .card h2{margin:0;font-size:26px;color:var(--green);}
+    .card p{margin:6px 0 0;font-size:14px;color:#555;}
+
+    .toolbar{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:14px;}
+    .toolbar input[type="text"], .toolbar select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-family:'Poppins',sans-serif;}
+    button{padding:10px 16px;border:none;border-radius:10px;background:var(--green);color:#fff;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;}
+    button:hover{background:var(--green-dark);}
+    .btn-danger{background:#dc3545}.btn-danger:hover{background:#b02a37}
+    .btn-ghost{background:#e9ecef;color:#222}.btn-ghost:hover{background:#dfe3e6}
+    .btn-primary {background: var(--green); color: #fff;}
+    .btn-primary:hover {background: var(--green-dark);}
+    button:disabled{opacity:0.6; cursor: not-allowed;}
+
+    /* Collapsible Form */
+    .collapsible-content {padding:16px;display:grid;gap:14px;grid-template-columns:repeat(3,1fr);}
+
+    label{font-size:12px;color:#333;margin-bottom:6px;display:block;}
+    input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-family:'Poppins',sans-serif;}
+    .col-span-3{grid-column:span 3;}
+    textarea{min-height:90px;resize:vertical;}
+    .actions{grid-column:span 3;display:flex;gap:10px;justify-content:center;}
+
+    /* Card Style Records */
+    .record-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      max-height: 700px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .record-cards::-webkit-scrollbar {
+      width: 8px;
+    }
+    .record-cards::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    .record-cards::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+    .record-cards::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+    .record-card{background:#fff;padding:16px;border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 5px rgba(0,0,0,0.05);position:relative;}
+    .record-card.enrolled{border:2px solid var(--green);}
+    .record-card h4{margin:0 0 8px;font-size:16px;color:#222;}
+    .record-card p{margin:4px 0;font-size:14px;color:#555;}
+    .card-actions{margin-top:10px;display:flex;gap:8px;}
+    .btn-hide { background: #3498db; color: #fff; }
+    .btn-hide:hover { background: #2980b9; }
+    .btn-unhide { background: #34d95e; color: #fff; }
+    .btn-unhide:hover { background: #22a842; }
+
+    details{margin:20px 0;}
+    summary{cursor:pointer;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;font-weight:600;}
+    
+    .main-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        margin: 20px 0;
+    }
+
+    .view-toggles {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Login Page */
+    #loginPage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--green);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    #loginForm {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    #loginForm h2 { color: var(--green-dark); margin-bottom: 20px; }
+    #loginForm .input-group {
+      position: relative;
+      margin-bottom: 15px;
+    }
+    #loginForm .input-group input {
+      padding-right: 40px;
+    }
+    #loginForm .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #999;
+    }
+    #loginForm .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    /* Welcome/Initial Loading Overlay */
+    #welcomeOverlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #28a745;
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        color: #fff;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    #welcomeOverlay img {
+        width: 200px;
+        max-width: 80%;
+        margin-bottom: 20px;
+        filter: brightness(0) invert(1);
+    }
+    #welcomeOverlay .loading-message {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    #welcomeOverlay .developer-info {
+        font-size: 0.9rem;
+        margin-top: 20px;
+        opacity: 0.8;
+    }
+    
+    /* Action Spinner */
+    .action-spinner-overlay {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.2);
+      justify-content: center;
+      align-items: flex-end; /* Position at the bottom */
+      padding-bottom: 50px;
+    }
+    .action-spinner {
+      border: 4px solid #f3f3f3; /* Light grey */
+      border-top: 4px solid var(--green); /* Green */
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Print View */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-content, #print-content * {
+        visibility: visible;
+      }
+      #print-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+      }
+      #print-content table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      #print-content th, #print-content td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: left;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.17.0/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- Welcome/Initial Loading Overlay -->
+<div id="welcomeOverlay">
+    <img src="https://www.actec.edu.ph/wp-content/uploads/2025/04/actec_logo-276x60.png" alt="ACTEC Logo" />
+    <p class="loading-message">Welcome to ACTEC-Tracker Please Wait</p>
+    <p class="developer-info">This program developed by itsmetrese. for any issue reach out to admin.</p>
+</div>
+
+<!-- Action Spinner Overlay -->
+<div id="actionSpinnerOverlay" class="action-spinner-overlay">
+  <div class="action-spinner"></div>
+</div>
+
+<!-- Login Page -->
+<div id="loginPage" style="display: none;">
+  <div id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="usernameInput" placeholder="Username" required />
+    <div class="input-group">
+      <input type="password" id="passwordInput" placeholder="Password" required />
+      <span class="toggle-password" id="togglePassword">&#x1f441;</span>
+    </div>
+    <div class="options">
+      <label>
+        <input type="checkbox" id="rememberMe" /> Remember Me
+      </label>
+    </div>
+    <button id="loginBtn" class="btn-primary">Login</button>
+  </div>
+</div>
+
+<!-- Main App Container -->
+<div id="appContainer" style="display: none;">
+  <header>
+    <div style="text-align: center; display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <h1 id="appHeader">ACTEC-TRACKER</h1>
+        <button id="logoutBtn" style="display: none;">Logout</button>
+    </div>
+    <p>Made by: itsmetrese</p>
+  </header>
+  <div class="wrap">
+  
+    <!-- Dashboard Cards (Admin & Staff Only) -->
+    <div class="grid-cards" id="dashboardCards">
+      <div class="card" onclick="filterRecordsByCourse(null)"><h2 id="allCount">0</h2><p>All Students</p></div>
+      <div class="card"><h2 id="totalCount">0</h2><p>Total Enrolled</p></div>
+    </div>
+    
+    <!-- Dashboard Filter and Print Controls (Admin & Staff Only) -->
+    <div class="toolbar" id="filterToolbar">
+      <select id="courseGroupFilter" onchange="applyFilters()" style="padding:8px 12px; border-radius: 8px;">
+        <option value="all">All Courses</option>
+        <option value="tech">CG & HCS</option>
+        <option value="academic">Academic Courses</option>
+        <option value="others">Others</option>
+      </select>
+      <select id="monthFilter" onchange="applyFilters()">
+        <option value="">All Months</option>
+        <option value="01">January</option><option value="02">February</option>
+        <option value="03">March</option><option value="04">April</option>
+        <option value="05">May</option><option value="06">June</option>
+        <option value="07">July</option><option value="08">August</option>
+        <option value="09">September</option><option value="10">October</option>
+        <option value="11">November</option><option value="12">December</option>
+      </select>
+      <select id="statusFilter" onchange="applyFilters()">
+        <option value="all">All Statuses</option>
+        <option>Enrolled</option>
+        <option>Interested</option>
+        <option>Not Interested</option>
+        <option>For Visit</option>
+        <option>For FollowUp</option>
+        <option>Urgent FollowUp</option>
+        <option>Doc Request</option>
+        <option>RNA</option>
+        <option>CBR</option>
+        <option>APALIT-BRANCH-INQ</option>
+        <option>Short Courses</option>
+        <option>Others</option>
+      </select>
+      <button onclick="showPrintModal()">Print</button>
+    </div>
+    
+    <div class="grid-cards" id="courseCountsContainer"></div>
+  
+    <!-- Search Toolbar (All Users) -->
+    <div class="toolbar" id="searchToolbar">
+      <input type="text" id="searchName" placeholder="Search by name..." />
+      <button id="btnSearch">Search</button>
+      <button id="btnClearSearch" class="btn-ghost">Clear</button>
+    </div>
+  
+    <!-- Main Actions (All Users) -->
+    <div class="main-actions">
+        <button id="btnCreateNewData">+ Create New Data</button>
+        <button id="btnClearAll" class="btn-danger">Clear All Records</button>
+        <button id="btnRefresh" class="btn-primary">Refresh</button>
+        <button id="btnCreateNewUser" style="display:none;" class="btn-primary">Create New User</button>
+        <button id="btnDeleteUser" style="display:none;" class="btn-danger">Delete User</button>
+        <button id="btnChangePassword" style="display:none;" class="btn-primary">Baguhin ang Password</button>
+    </div>
+    
+    <!-- Change code button (Admin Only) -->
+    <div style="text-align:center; margin-top:20px;">
+      <button id="btnChangeCode" class="btn-ghost">Change Security Code</button>
+    </div>
+  
+    <details open>
+        <summary>All Records</summary>
+        <div class="record-cards" id="recordCards"></div>
+    </details>
+
+    <details>
+        <summary>Hidden Records</summary>
+        <div class="record-cards" id="hiddenRecordCards"></div>
+    </details>
+  </div>
+</div>
+
+<!-- Create New Data Modal -->
+<div id="createModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>📋 FILL UP INFORMATION</h3>
+    <form id="dataForm" class="collapsible-content" autocomplete="off">
+      <div><label for="fullName">Full Name</label><input id="fullName" type="text" required /></div>
+      <div><label for="address">Address</label><input id="address" type="text" required /></div>
+      <div><label for="gmail">Gmail</label><input id="gmail" type="email" placeholder="optional" /></div>
+      <div><label for="number">Number</label><input id="number" type="tel" pattern="[0-9]+" required oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></div>
+      <div><label for="date">Date</label><input id="date" type="date" required /></div>
+      <div><label for="course">Course</label>
+        <select id="course" required><option value="">Select Course</option><option>CG</option><option>HCS</option><option>HCS2</option><option>HRS2</option><option>HE</option><option>ICT</option><option>HUMSS</option><option>GASS</option><option>ABM</option><option>Others</option></select>
+      </div>
+      <div><label for="agent">Agent</label>
+        <select id="agent" required><option value="">Select Agent</option><option>Staff</option><option>Admin</option><option>Mktg</option></select>
+      </div>
+      <div><label for="source">Source</label>
+        <select id="source" required><option value="">Select Source</option><option>Leafleting</option><option>Facebook</option><option>Referral</option><option>Telemarketing</option><option>Walk In</option><option>Poster/Signage</option><option>Others</option></select>
+      </div>
+      <div><label for="status">Status</label>
+        <select id="status" required><option value="">Select Status</option><option>Enrolled</option><option>Interested</option><option>Not Interested</option><option>For Visit</option><option>For FollowUp</option><option>Urgent FollowUp</option><option>Doc Request</option><option>RNA</option><option>CBR</option><option>APALIT-BRANCH-INQ</option><option>Short Courses</option><option>Others</option></select>
+      </div>
+      <div class="col-span-3"><label for="note">Note</label><textarea id="note"></textarea></div>
+      <input type="hidden" id="rowId" />
+      <div class="actions">
+        <button type="submit" id="btnSubmit">Submit</button>
+        <button type="button" id="btnClearForm" class="btn-ghost">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Edit Record</h3>
+    <form id="editForm" class="collapsible-content" autocomplete="off">
+      <div><label for="editFullName">Full Name</label><input id="editFullName" type="text" required /></div>
+      <div><label for="editAddress">Address</label><input id="editAddress" type="text" required /></div>
+      <div><label for="editGmail">Gmail</label><input id="editGmail" type="email" placeholder="optional" /></div>
+      <div><label for="editNumber">Number</label><input id="editNumber" type="tel" pattern="[0-9]+" required oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></div>
+      <div><label for="editDate">Date</label><input id="editDate" type="date" required /></div>
+      <div><label for="editCourse">Course</label>
+        <select id="editCourse" required><option value="">Select Course</option><option>CG</option><option>HCS</option><option>HCS2</option><option>HRS2</option><option>HE</option><option>ICT</option><option>HUMSS</option><option>GASS</option><option>ABM</option><option>Others</option></select>
+      </div>
+      <div><label for="editAgent">Agent</label>
+        <select id="editAgent" required><option value="">Select Agent</option><option>Staff</option><option>Admin</option><option>Mktg</option></select>
+      </div>
+      <div><label for="editSource">Source</label>
+        <select id="editSource" required><option value="">Select Source</option><option>Leafleting</option><option>Facebook</option><option>Referral</option><option>Telemarketing</option><option>Walk In</option><option>Poster/Signage</option><option>Others</option></select>
+      </div>
+      <div><label for="editStatus">Status</label>
+        <select id="editStatus" required><option value="">Select Status</option><option>Interested</option><option>Not Interested</option><option>Int 4 Visit</option><option>For Follow</option><option>Doc Request</option><option>RNA</option><option>CBR</option><option>Enrolled</option><option>Others</option></select>
+      </div>
+      <div class="col-span-3"><label for="editNote">Note</label><textarea id="editNote"></textarea></div>
+      <input type="hidden" id="editRowId" />
+      <div class="actions">
+        <button type="submit" id="btnEditSubmit">Update</button>
+        <button type="button" id="btnEditClear" class="btn-ghost">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Clear Records Confirmation Modal with Code -->
+<div id="clearConfirmModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Confirm Deletion</h3>
+    <p>Please enter the security code to delete ALL records.</p>
+    <div class="modal-input-group">
+      <input type="password" id="securityCodeInput" placeholder="Enter 6-digit code" maxlength="6" />
+    </div>
+    <div class="modal-buttons">
+      <button id="confirmClearBtn" class="btn-danger">Confirm Clear</button>
+      <button id="cancelClearBtn" class="btn-ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Security Code Modal -->
+<div id="changeCodeModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Change Security Code</h3>
+    <p>To change the code, you must enter the current code and the new one.</p>
+    <div class="modal-input-group">
+      <label for="oldCodeInput">Current Code:</label>
+      <input type="password" id="oldCodeInput" placeholder="Enter current code" maxlength="6" />
+    </div>
+    <div class="modal-input-group">
+      <label for="newCodeInput">New Code:</label>
+      <input type="password" id="newCodeInput" placeholder="Enter new 6-digit code" maxlength="6" />
+    </div>
+    <div class="modal-buttons">
+      <button id="saveNewCodeBtn" class="btn-primary">Save Code</button>
+      <button id="cancelChangeBtn" class="btn-ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create New User Modal (Admin Only) -->
+<div id="createNewUserModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Create New User Account</h3>
+    <div class="modal-input-group">
+      <label for="newUsername">Username:</label>
+      <input type="text" id="newUsername" placeholder="Enter username" />
+    </div>
+    <div class="modal-input-group">
+      <label for="newPassword">Password:</label>
+      <input type="password" id="newPassword" placeholder="Enter password" />
+    </div>
+    <div class="modal-input-group">
+      <label for="newUserRole">Role:</label>
+      <select id="newUserRole">
+        <option value="staff">Staff</option>
+        <option value="mktg">Mktg</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <div class="modal-buttons">
+      <button id="createUserBtn" class="btn-primary">Create User</button>
+      <button id="cancelCreateUserBtn" class="btn-ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete User Modal (Admin Only) -->
+<div id="deleteUserModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Delete User Account</h3>
+    <p>Select a user to permanently delete.</p>
+    <div class="modal-input-group">
+      <label for="userToDelete">Username:</label>
+      <select id="userToDelete"></select>
+    </div>
+    <div class="modal-buttons">
+      <button id="confirmDeleteUserBtn" class="btn-danger">Delete User</button>
+      <button id="cancelDeleteUserBtn" class="btn-ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Password Modal (Admin Only) -->
+<div id="changePasswordModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Baguhin ang Password ng User</h3>
+    <div class="modal-input-group">
+      <label for="userToChangePassword">Pumili ng User:</label>
+      <select id="userToChangePassword"></select>
+    </div>
+    <div class="modal-input-group">
+      <label for="newPasswordForUser">Bagong Password:</label>
+      <input type="password" id="newPasswordForUser" placeholder="Bagong Password" />
+    </div>
+    <div class="modal-buttons">
+      <button id="savePasswordBtn" class="btn-primary">I-save</button>
+      <button id="cancelChangePasswordBtn" class="btn-ghost">Kanselahin</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic Alert/Confirm Modal -->
+<div id="generalModal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle"></h3>
+    <p id="modalMessage"></p>
+    <div class="modal-buttons">
+      <button id="modalConfirmBtn" class="btn-danger" style="display:none;">Confirm</button>
+      <button id="modalCloseBtn" class="btn-ghost">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print/Export Modal -->
+<div id="printModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close-btn">&times;</span>
+    <h3>Print/Export Records</h3>
+    <p>Choose the month you want to print or export.</p>
+    <div class="modal-input-group">
+      <label for="printMonthFilter">Select Month:</label>
+      <select id="printMonthFilter" style="width: 200px;">
+        <option value="all">All Data Records</option>
+        <option value="01">January</option><option value="02">February</option>
+        <option value="03">March</option><option value="04">April</option>
+        <option value="05">May</option><option value="06">June</option>
+        <option value="07">July</option><option value="08">August</option>
+        <option value="09">September</option><option value="10">October</option>
+        <option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+    <div class="modal-buttons">
+      <button id="btnPrintRecords" class="btn-primary">Print Records</button>
+      <button id="btnExportExcel" class="btn-ghost">Export to Excel</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-content" style="display:none;"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxM1nF3B8L99nt2gpMQGfwS4EtWG7g7Z8TE0q5N9PIBsKcMJ6M_iXU_OjJfuO2spRNQOQ/exec";
+const $ = id => document.getElementById(id);
+let CACHE = [];
+let hiddenRecords = []; // Array to store IDs of hidden records
+let currentCourseFilter = null;
+let securityCode = "123456";
+let USERS = {};
+let currentUser = null;
+const ALL_COURSES = ["CG", "HCS", "HCS2", "HRS2", "HE", "ICT", "HUMSS", "GASS", "ABM", "Others"];
+
+/* --- LOGIN & USER MANAGEMENT LOGIC --- */
+const usernameInput = $('usernameInput');
+const passwordInput = $('passwordInput');
+const rememberMeCheckbox = $('rememberMe');
+const togglePasswordBtn = $('togglePassword');
+const changePasswordModal = $('changePasswordModal');
+const userToChangePasswordSelect = $('userToChangePassword');
+const newPasswordForUserInput = $('newPasswordForUser');
+
+function loadUsers() {
+  const usersJson = localStorage.getItem('userAccounts');
+  if (usersJson) {
+    USERS = JSON.parse(usersJson);
+  }
+  if (Object.keys(USERS).length === 0) {
+    USERS = {
+      'admin': { password: '1234', role: 'admin' },
+      'staff': { password: '1234', role: 'staff' },
+      'mktg': { password: '1234', role: 'mktg' }
+    };
+    saveUsers();
+  }
+}
+
+function saveUsers() {
+  localStorage.setItem('userAccounts', JSON.stringify(USERS));
+}
+
+function login(username, password, rememberMe) {
+  if (!username || !password) {
+    showModal("Login Error", "Please enter your username and password.");
+    return;
+  }
+  
+  const user = USERS[username];
+  if (!user) {
+    showModal("Login Failed", "Username not found. Please try again.");
+    return;
+  }
+  
+  if (user.password === password) {
+    currentUser = { username: username, ...user };
+    
+    if (rememberMe) {
+      localStorage.setItem('rememberedUser', username);
+    } else {
+      localStorage.removeItem('rememberedUser');
+    }
+    
+    $('loginPage').style.display = 'none';
+    showWelcomeLoading();
+    setTimeout(() => {
+        hideWelcomeLoading();
+        $('appContainer').style.display = 'block';
+        $('logoutBtn').style.display = 'inline-block';
+        $('appHeader').textContent = `ACTEC-TRACKER | ${currentUser.role.toUpperCase()}`;
+        updateUIForUserRole();
+        loadAll();
+    }, 2000);
+    
+  } else {
+    showModal("Login Failed", "Incorrect password. Please try again.");
+  }
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('rememberedUser');
+  $('loginPage').style.display = 'flex';
+  $('appContainer').style.display = 'none';
+  $('logoutBtn').style.display = 'none';
+  $('appHeader').textContent = 'ACTEC-TRACKER | Made by: itsmetrese';
+  
+  // Clear any existing data
+  $('allCount').textContent = '0';
+  $('totalCount').textContent = '0';
+  $('courseCountsContainer').innerHTML = '';
+  $('recordCards').innerHTML = '';
+  $('hiddenRecordCards').innerHTML = '';
+}
+
+function updateUIForUserRole() {
+  const role = currentUser.role;
+  
+  // Hide all user-specific elements by default
+  $('dashboardCards').style.display = 'none';
+  $('filterToolbar').style.display = 'none';
+  $('courseCountsContainer').style.display = 'none';
+  $('btnClearAll').style.display = 'none';
+  $('btnChangeCode').style.display = 'none';
+  $('btnCreateNewUser').style.display = 'none';
+  $('btnDeleteUser').style.display = 'none';
+  $('btnChangePassword').style.display = 'none';
+  $('courseGroupFilter').style.display = 'none';
+
+  // Show elements based on role
+  switch (role) {
+    case 'admin':
+      $('dashboardCards').style.display = 'grid';
+      $('filterToolbar').style.display = 'flex';
+      $('courseCountsContainer').style.display = 'grid';
+      $('btnClearAll').style.display = 'inline-block';
+      $('btnChangeCode').style.display = 'block';
+      $('btnCreateNewUser').style.display = 'inline-block';
+      $('btnDeleteUser').style.display = 'inline-block';
+      $('btnChangePassword').style.display = 'inline-block';
+      $('courseGroupFilter').style.display = 'inline-block';
+      break;
+    case 'staff':
+      $('dashboardCards').style.display = 'grid';
+      $('filterToolbar').style.display = 'flex';
+      $('courseGroupFilter').style.display = 'none';
+      break;
+    case 'mktg':
+      $('dashboardCards').style.display = 'none';
+      $('filterToolbar').style.display = 'flex';
+      $('courseCountsContainer').style.display = 'none';
+      break;
+  }
+}
+
+// --- General Functions ---
+
+/* Loading Overlay Functions */
+function showWelcomeLoading() {
+    $('welcomeOverlay').style.display = 'flex';
+}
+
+function hideWelcomeLoading() {
+    $('welcomeOverlay').style.display = 'none';
+}
+
+function showActionSpinner() {
+    $('actionSpinnerOverlay').style.display = 'flex';
+}
+
+function hideActionSpinner() {
+    $('actionSpinnerOverlay').style.display = 'none';
+}
+
+
+/* Custom Modal Logic */
+const generalModal = $('generalModal');
+const modalTitle = $('modalTitle');
+const modalMessage = $('modalMessage');
+const modalConfirmBtn = $('modalConfirmBtn');
+const modalCloseBtn = $('modalCloseBtn');
+const clearConfirmModal = $('clearConfirmModal');
+const changeCodeModal = $('changeCodeModal');
+const securityCodeInput = $('securityCodeInput');
+const oldCodeInput = $('oldCodeInput');
+const newCodeInput = $('newCodeInput');
+const deleteUserModal = $('deleteUserModal');
+const userToDeleteSelect = $('userToDelete');
+const confirmDeleteUserBtn = $('confirmDeleteUserBtn');
+const cancelDeleteUserBtn = $('cancelDeleteUserBtn');
+const printModal = $('printModal');
+
+function showModal(title, message, isConfirm = false) {
+  modalTitle.textContent = title;
+  modalMessage.textContent = message;
+  modalConfirmBtn.style.display = isConfirm ? 'inline-block' : 'none';
+  modalCloseBtn.textContent = isConfirm ? 'Cancel' : 'OK';
+  generalModal.style.display = 'flex';
+
+  return new Promise(resolve => {
+    modalConfirmBtn.onclick = () => {
+      generalModal.style.display = 'none';
+      resolve(true);
+    };
+    modalCloseBtn.onclick = () => {
+      generalModal.style.display = 'none';
+      resolve(false);
+    };
+  });
+}
+
+/* Security Code Logic */
+function loadSecurityCode() {
+  const code = localStorage.getItem('securityCode');
+  if (code && code.length === 6) {
+    securityCode = code;
+  }
+}
+
+function saveSecurityCode(code) {
+  localStorage.setItem('securityCode', code);
+  securityCode = code;
+}
+
+/* Helpers */
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+/* Load Data */
+async function loadAll(){
+  showActionSpinner();
+  $('btnRefresh').disabled = true;
+  $('btnRefresh').textContent = 'Refreshing...';
+  try {
+    const res = await fetch(API_URL);
+    if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+    }
+    CACHE = await res.json();
+    CACHE.sort((a,b)=> b.rowId - a.rowId);
+    loadHiddenRecords();
+    applyFilters();
+  } catch (error) {
+    console.error("Failed to load data:", error);
+    showModal("Error", "Failed to load data. Please check your network connection.");
+  } finally {
+    hideActionSpinner();
+    $('btnRefresh').disabled = false;
+    $('btnRefresh').textContent = 'Refresh';
+  }
+}
+
+/* Hide/Unhide Logic */
+function loadHiddenRecords() {
+    const hidden = localStorage.getItem('hiddenRecords');
+    hiddenRecords = hidden ? JSON.parse(hidden) : [];
+}
+
+function saveHiddenRecords() {
+    localStorage.setItem('hiddenRecords', JSON.stringify(hiddenRecords));
+}
+
+window.hideRecord = function(rowId) {
+    if (!hiddenRecords.includes(rowId)) {
+        hiddenRecords.push(rowId);
+        saveHiddenRecords();
+        applyFilters();
+    }
+}
+
+window.unhideRecord = function(rowId) {
+    const index = hiddenRecords.indexOf(rowId);
+    if (index > -1) {
+        hiddenRecords.splice(index, 1);
+        saveHiddenRecords();
+        applyFilters();
+    }
+}
+
+function applyFilters(){
+  const month = $("monthFilter").value;
+  const status = $("statusFilter").value;
+  const searchName = $("searchName").value.trim().toLowerCase();
+  
+  let rows = [...CACHE];
+  
+  if(month){
+    rows = rows.filter(r=>{
+      if(!r.Date) return false;
+      const m = String(new Date(r.Date).getMonth()+1).padStart(2,"0");
+      return m === month;
+    });
+  }
+  
+  if(status !== "all"){
+    rows = rows.filter(r => r.Status === status);
+  }
+
+  // Filter based on search query
+  if(searchName) {
+    rows = rows.filter(r => String(r["Full Name"]||"").toLowerCase().includes(searchName));
+  }
+  
+  updateCounts(rows);
+  renderRecords(rows);
+}
+
+/* Render Cards */
+function renderRecords(rows){
+  const visibleBox = $("recordCards");
+  const hiddenBox = $("hiddenRecordCards");
+  visibleBox.innerHTML = "";
+  hiddenBox.innerHTML = "";
+  
+  const visibleRecords = rows.filter(r => !hiddenRecords.includes(r.rowId));
+  const hiddenRecordsToDisplay = rows.filter(r => hiddenRecords.includes(r.rowId));
+
+  visibleRecords.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "record-card" + (r.Status === "Enrolled" ? " enrolled" : "");
+    card.innerHTML = `
+      <h4>${r["Full Name"] || ""}</h4>
+      <p><strong>Address:</strong> ${r["Address"] || ""}</p>
+      <p><strong>Gmail:</strong> ${r["Gmail"] || ""}</p>
+      <p><strong>Number:</strong> ${r["Number"] || ""}</p>
+      <p><strong>Course:</strong> ${r["Course"] || ""}</p>
+      <p><strong>Date:</strong> ${r["Date"] || ""}</p>
+      <p><strong>Agent:</strong> ${r["Agent"] || ""}</p>
+      <p><strong>Source:</strong> ${r["Source"] || ""}</p>
+      <p><strong>Status:</strong> ${r["Status"] || ""}</p>
+      <p><strong>Note:</strong> ${r["Note"] || ""}</p>
+      <div class="card-actions">
+        <button onclick="startEdit(${r.rowId})">Edit</button>
+        <button class="btn-danger" onclick="removeRow(${r.rowId})">Delete</button>
+        <button class="btn-hide" onclick="hideRecord(${r.rowId})">Hide</button>
+      </div>
+    `;
+    visibleBox.appendChild(card);
+  });
+
+  hiddenRecordsToDisplay.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "record-card" + (r.Status === "Enrolled" ? " enrolled" : "");
+    card.innerHTML = `
+      <h4>${r["Full Name"] || ""}</h4>
+      <p><strong>Address:</strong> ${r["Address"] || ""}</p>
+      <p><strong>Gmail:</strong> ${r["Gmail"] || ""}</p>
+      <p><strong>Number:</strong> ${r["Number"] || ""}</p>
+      <p><strong>Course:</strong> ${r["Course"] || ""}</p>
+      <p><strong>Date:</strong> ${r["Date"] || ""}</p>
+      <p><strong>Agent:</strong> ${r["Agent"] || ""}</p>
+      <p><strong>Source:</strong> ${r["Source"] || ""}</p>
+      <p><strong>Status:</strong> ${r["Status"] || ""}</p>
+      <p><strong>Note:</strong> ${r["Note"] || ""}</p>
+      <div class="card-actions">
+        <button onclick="startEdit(${r.rowId})">Edit</button>
+        <button class="btn-danger" onclick="removeRow(${r.rowId})">Delete</button>
+        <button class="btn-unhide" onclick="unhideRecord(${r.rowId})">Unhide</button>
+      </div>
+    `;
+    hiddenBox.appendChild(card);
+  });
+}
+
+function updateCounts(rows){
+  const allStudentsCount = rows.length;
+  const totalEnrolledCount = rows.filter(r => r.Status === "Enrolled").length;
+  
+  $('allCount').textContent = allStudentsCount;
+  $('totalCount').textContent = totalEnrolledCount;
+  
+  const courseGroupFilter = $('courseGroupFilter').value;
+  let coursesToDisplay = [];
+  if (courseGroupFilter === 'all') {
+    coursesToDisplay = ALL_COURSES;
+  } else if (courseGroupFilter === 'tech') {
+    coursesToDisplay = ["CG", "HCS"];
+  } else if (courseGroupFilter === 'academic') {
+    coursesToDisplay = ["HE", "ICT", "ABM", "GASS", "HUMSS"];
+  } else if (courseGroupFilter === 'others') {
+    coursesToDisplay = ["HCS2", "HRS2", "Others"];
+  }
+
+  const enrolledCounts = rows.filter(r => r.Status === "Enrolled").reduce((acc, current) => {
+    acc[current.Course] = (acc[current.Course] || 0) + 1;
+    return acc;
+  }, {});
+  
+  const container = $('courseCountsContainer');
+  container.innerHTML = '';
+  
+  // Only display course counts if the user is an admin
+  if (currentUser && currentUser.role === 'admin') {
+    coursesToDisplay.forEach(course => {
+      const count = enrolledCounts[course] || 0;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.setAttribute("onclick", `filterRecordsByCourse('${course}')`);
+      card.innerHTML = `<h2>${count}</h2><p>${course} Enrolled</p>`;
+      container.appendChild(card);
+    });
+  }
+}
+
+function filterRecordsByCourse(courseName) {
+  currentCourseFilter = courseName;
+  applyFilters();
+}
+
+/* Main Form Submit */
+$("dataForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  
+  $('btnSubmit').textContent = 'Submitting...';
+  $('btnSubmit').disabled = true;
+  showActionSpinner();
+  
+  try {
+    const name=$("fullName").value.trim().toLowerCase();
+    const num=$("number").value.trim();
+    if(!$("rowId").value){
+      const dup=CACHE.find(r=>r["Full Name"].toLowerCase()===name && r["Number"]===num);
+      if(dup){
+        await showModal("Duplicate Entry", "Duplicate entry found!");
+        return;
+      }
+    }
+
+    let note = $("note").value.trim();
+    if (currentUser) {
+      note += ` (By: ${currentUser.username})`;
+    }
+
+    const payload={
+      action: $("rowId").value?"edit":"add",
+      rowId: $("rowId").value?Number($("rowId").value):undefined,
+      "Full Name": $("fullName").value.trim(),
+      "Address": $("address").value.trim(),
+      "Gmail": $("gmail").value.trim()||"N/A",
+      "Number": num,
+      "Course": $("course").value,
+      "Date": $("date").value,
+      "Agent": $("agent").value,
+      "Source": $("source").value,
+      "Note": note,
+      "Status": $("status").value
+    };
+    
+    const result = await fetch(API_URL,{method:"POST",body:JSON.stringify(payload)});
+    const newRowId = (await result.json()).rowId;
+
+    if (payload.action === 'add') {
+        const newRecord = { ...payload, rowId: newRowId };
+        CACHE.unshift(newRecord);
+    } else {
+        const index = CACHE.findIndex(r => r.rowId === payload.rowId);
+        if (index !== -1) {
+            const updatedRecord = { ...CACHE[index], ...payload };
+            CACHE[index] = updatedRecord;
+        }
+    }
+    
+    clearForm();
+    $('createModal').style.display = 'none';
+    applyFilters();
+  } catch(error) {
+    console.error("Submission failed:", error);
+    showModal("Error", "Failed to submit data. Please try again.");
+  } finally {
+    $('btnSubmit').textContent = 'Submit';
+    $('btnSubmit').disabled = false;
+    hideActionSpinner();
+  }
+});
+
+/* Create/Edit/Delete */
+const createModal = $('createModal');
+const editModal = $('editModal');
+const createNewUserModal = $('createNewUserModal');
+const closeCreateModalBtn = createModal.querySelector('.modal-close-btn');
+const closeEditModalBtn = editModal.querySelector('.modal-close-btn');
+const closeCreateUserModalBtn = createNewUserModal.querySelector('.modal-close-btn');
+const closeChangePasswordBtn = changePasswordModal.querySelector('.modal-close-btn');
+
+$('btnCreateNewData').addEventListener('click', () => {
+  clearForm();
+  createModal.style.display = 'flex';
+});
+
+closeCreateModalBtn.addEventListener('click', () => {
+  createModal.style.display = 'none';
+});
+
+window.startEdit = function(rowId){
+  const rec=CACHE.find(r=>r.rowId===rowId); if(!rec) return;
+
+  $('editRowId').value=rec.rowId;
+  $('editFullName').value=rec["Full Name"]||"";
+  $('editAddress').value=rec["Address"]||"";
+  $('editGmail').value=rec["Gmail"]==="N/A"?"":rec["Gmail"]||"";
+  $('editNumber').value=rec["Number"]||"";
+  $('editCourse').value=rec["Course"]||"";
+  $('editDate').value=rec["Date"]||todayStr();
+  $('editAgent').value=rec["Agent"]||"";
+  $('editSource').value=rec["Source"]||"";
+  $('editStatus').value=rec["Status"]||"";
+  $('editNote').value=rec["Note"]||"";
+  
+  editModal.style.display = 'flex';
+};
+
+$('editForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  $('btnEditSubmit').textContent = 'Updating...';
+  $('btnEditSubmit').disabled = true;
+  showActionSpinner();
+  
+  try {
+    const rowId = $('editRowId').value;
+
+    let note = $('editNote').value.trim();
+    if (currentUser) {
+      note += ` (By: ${currentUser.username})`;
+    }
+
+    const payload = {
+      action: "edit",
+      rowId: Number(rowId),
+      "Full Name": $('editFullName').value.trim(),
+      "Address": $('editAddress').value.trim(),
+      "Gmail": $('editGmail').value.trim() || "N/A",
+      "Number": $('editNumber').value.trim(),
+      "Course": $('editCourse').value,
+      "Date": $('editDate').value,
+      "Agent": $('editAgent').value,
+      "Source": $('editSource').value,
+      "Note": note,
+      "Status": $('editStatus').value
+    };
+
+    await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+
+    const index = CACHE.findIndex(r => r.rowId === payload.rowId);
+    if (index !== -1) {
+        const updatedRecord = { ...CACHE[index], ...payload };
+        CACHE[index] = updatedRecord;
+    }
+    
+    editModal.style.display = 'none';
+    applyFilters();
+  } catch(error) {
+    console.error("Update failed:", error);
+    showModal("Error", "Failed to update data. Please try again.");
+  } finally {
+    $('btnEditSubmit').textContent = 'Update';
+    $('btnEditSubmit').disabled = false;
+    hideActionSpinner();
+  }
+});
+
+closeEditModalBtn.addEventListener('click', () => {
+  editModal.style.display = 'none';
+});
+
+window.removeRow = async function(rowId){
+  const confirmed = await showModal("Confirm Deletion", "Delete this record?", true);
+  if(!confirmed) return;
+
+  showActionSpinner();
+  try {
+    await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"delete",rowId})});
+    
+    // Manually clear the cache
+    CACHE = CACHE.filter(r => r.rowId !== rowId);
+    applyFilters();
+  } catch (error) {
+    console.error("Deletion failed:", error);
+    showModal("Error", "Failed to delete record. Please try again.");
+  } finally {
+    hideActionSpinner();
+  }
+}
+
+$("btnClearAll").addEventListener("click",()=>{
+  clearConfirmModal.style.display = 'flex';
+  securityCodeInput.value = '';
+  securityCodeInput.focus();
+});
+
+$('cancelClearBtn').addEventListener('click', () => {
+  clearConfirmModal.style.display = 'none';
+});
+
+$('confirmClearBtn').addEventListener('click', async () => {
+  if (securityCodeInput.value === securityCode) {
+    clearConfirmModal.style.display = 'none';
+    showActionSpinner();
+    try {
+      await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "clearall" }) });
+      
+      // Manually clear the cache
+      CACHE = [];
+      applyFilters();
+
+      await showModal("Success!", "All records have been cleared.");
+    } catch (error) {
+      console.error("Clear all failed:", error);
+      showModal("Error", "Failed to clear all records. Please try again.");
+    } finally {
+      hideActionSpinner();
+    }
+  } else {
+    showModal("Invalid Code", "The security code is incorrect. Please try again.");
+    securityCodeInput.value = '';
+    securityCodeInput.focus();
+  }
+});
+
+$('btnChangeCode').addEventListener('click', () => {
+  changeCodeModal.style.display = 'flex';
+  oldCodeInput.value = '';
+  newCodeInput.value = '';
+  oldCodeInput.focus();
+});
+
+$('saveNewCodeBtn').addEventListener('click', async () => {
+  const oldCode = oldCodeInput.value;
+  const newCode = newCodeInput.value;
+
+  if (oldCode !== securityCode) {
+    showModal("Invalid Code", "The current code is incorrect. Please try again.");
+    oldCodeInput.focus();
+    return;
+  }
+  
+  if (newCode.length === 6) {
+    saveSecurityCode(newCode);
+    changeCodeModal.style.display = 'none';
+    await showModal("Success!", "The security code has been updated.");
+  } else {
+    showModal("Invalid Code", "The new code must be 6 digits.");
+  }
+});
+
+$('cancelChangeBtn').addEventListener('click', () => {
+  changeCodeModal.style.display = 'none';
+});
+
+/* Search */
+$("btnSearch").addEventListener("click",()=>{
+  const q=$("searchName").value.trim().toLowerCase();
+  applyFilters();
+});
+$("btnClearSearch").addEventListener("click",()=>{$("searchName").value="";applyFilters();});
+
+/* Reset */
+function clearForm(){$("dataForm").reset();$("rowId").value="";$("date").value=todayStr();}
+$("btnClearForm").addEventListener("click",clearForm);
+
+function clearEditForm(){
+  $('editForm').reset();
+  $('editDate').value = todayStr();
+}
+$('btnEditClear').addEventListener("click", clearEditForm);
+
+$("monthFilter").addEventListener("change",applyFilters);
+$("statusFilter").addEventListener("change",applyFilters);
+
+/* --- NEW REFRESH BUTTON LOGIC --- */
+$('btnRefresh').addEventListener('click', () => {
+  loadAll();
+});
+
+/* --- LOGIN EVENTS --- */
+$('loginBtn').addEventListener('click', () => {
+  const username = $('usernameInput').value.toLowerCase();
+  const password = $('passwordInput').value;
+  const rememberMe = $('rememberMe').checked;
+  login(username, password, rememberMe);
+});
+
+$('logoutBtn').addEventListener('click', logout);
+
+togglePasswordBtn.addEventListener('click', () => {
+  const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+  passwordInput.setAttribute('type', type);
+});
+
+/* --- CREATE NEW USER LOGIC --- */
+$('btnCreateNewUser').addEventListener('click', () => {
+  $('newUsername').value = '';
+  $('newPassword').value = '';
+  $('newUserRole').value = 'staff';
+  createNewUserModal.style.display = 'flex';
+});
+
+closeCreateUserModalBtn.addEventListener('click', () => {
+  createNewUserModal.style.display = 'none';
+});
+
+$('createUserBtn').addEventListener('click', () => {
+  const newUsername = $('newUsername').value.toLowerCase();
+  const newPassword = $('newPassword').value;
+  const newUserRole = $('newUserRole').value;
+
+  if (!newUsername || !newPassword) {
+    showModal("Invalid Input", "Username and password are required.");
+    return;
+  }
+  if (USERS[newUsername]) {
+    showModal("Username Exists", "This username already exists. Please choose another.");
+    return;
+  }
+
+  USERS[newUsername] = { password: newPassword, role: newUserRole };
+  saveUsers();
+  showModal("Success!", `User "${newUsername}" has been created.`);
+  createNewUserModal.style.display = 'none';
+});
+
+/* --- DELETE USER LOGIC --- */
+$('btnDeleteUser').addEventListener('click', () => {
+  const userSelect = $('userToDelete');
+  userSelect.innerHTML = '';
+  for (const username in USERS) {
+    if (username !== currentUser.username) {
+      const option = document.createElement('option');
+      option.value = username;
+      option.textContent = `${username} (${USERS[username].role})`;
+      userSelect.appendChild(option);
+    }
+  }
+  if (userSelect.options.length === 0) {
+    showModal("No Users to Delete", "There are no other users to delete.");
+    return;
+  }
+  deleteUserModal.style.display = 'flex';
+});
+
+$('confirmDeleteUserBtn').addEventListener('click', async () => {
+  const userToDelete = $('userToDelete').value;
+  const confirmed = await showModal("Confirm Deletion", `Are you sure you want to permanently delete the user "${userToDelete}"?`, true);
+  
+  if (confirmed) {
+    delete USERS[userToDelete];
+    saveUsers();
+    showModal("Success!", `User "${userToDelete}" has been deleted.`);
+    deleteUserModal.style.display = 'none';
+  }
+});
+
+$('cancelDeleteUserBtn').addEventListener('click', () => {
+  deleteUserModal.style.display = 'none';
+});
+
+/* --- CHANGE PASSWORD LOGIC (ADMIN ONLY) --- */
+$('btnChangePassword').addEventListener('click', () => {
+    // Populate the dropdown with all users
+    userToChangePasswordSelect.innerHTML = '';
+    for (const username in USERS) {
+        const option = document.createElement('option');
+        option.value = username;
+        option.textContent = `${username} (${USERS[username].role})`;
+        userToChangePasswordSelect.appendChild(option);
+    }
+    newPasswordForUserInput.value = '';
+    changePasswordModal.style.display = 'flex';
+});
+
+$('savePasswordBtn').addEventListener('click', () => {
+    const userToChange = userToChangePasswordSelect.value;
+    const newPassword = newPasswordForUserInput.value;
+    
+    if (!newPassword) {
+        showModal("Invalid Password", "Please enter a new password.");
+        return;
+    }
+
+    if (userToChange && USERS[userToChange]) {
+        USERS[userToChange].password = newPassword;
+        saveUsers();
+        showModal("Success!", `Ang password ni ${userToChange} ay matagumpay na nabago.`);
+        changePasswordModal.style.display = 'none';
+    } else {
+        showModal("Error", "May problema. Hindi nabago ang password.");
+    }
+});
+
+$('cancelChangePasswordBtn').addEventListener('click', () => {
+    changePasswordModal.style.display = 'none';
+});
+
+closeChangePasswordBtn.addEventListener('click', () => {
+    changePasswordModal.style.display = 'none';
+});
+
+/* --- PRINT/EXPORT LOGIC --- */
+function showPrintModal() {
+  printModal.style.display = 'flex';
+}
+
+const closePrintModalBtn = printModal.querySelector('.modal-close-btn');
+closePrintModalBtn.addEventListener('click', () => {
+  printModal.style.display = 'none';
+});
+
+$('btnPrintRecords').addEventListener('click', () => {
+  const month = $('printMonthFilter').value;
+  const recordsToPrint = filterRecordsForPrint(month);
+  
+  const printWindow = window.open('', '_blank');
+  printWindow.document.write('<html><head><title>Print Records</title>');
+  printWindow.document.write('<style>');
+  printWindow.document.write('table { width: 100%; border-collapse: collapse; font-family: Poppins, sans-serif; }');
+  printWindow.document.write('th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }');
+  printWindow.document.write('th { background-color: #f2f2f2; }');
+  printWindow.document.write('h1 { text-align: center; color: #28a745; }');
+  printWindow.document.write('</style>');
+  printWindow.document.write('</head><body>');
+  printWindow.document.write(`<h1>ACTEC Records - ${month === 'all' ? 'All Data Records' : $('printMonthFilter').options[$('printMonthFilter').selectedIndex].text}</h1>`);
+  printWindow.document.write('<table>');
+  
+  // Create table headers
+  const headers = Object.keys(recordsToPrint[0] || {}).filter(key => key !== 'rowId');
+  printWindow.document.write('<thead><tr>');
+  headers.forEach(header => {
+    printWindow.document.write(`<th>${header}</th>`);
+  });
+  printWindow.document.write('</tr></thead>');
+  
+  // Populate table with data
+  printWindow.document.write('<tbody>');
+  recordsToPrint.forEach(record => {
+    printWindow.document.write('<tr>');
+    headers.forEach(header => {
+      printWindow.document.write(`<td>${record[header] || ''}</td>`);
+    });
+    printWindow.document.write('</tr>');
+  });
+  printWindow.document.write('</tbody>');
+  
+  printWindow.document.write('</table>');
+  printWindow.document.write('</body></html>');
+  printWindow.document.close();
+  
+  printWindow.onload = () => {
+    printWindow.print();
+    printWindow.onafterprint = () => {
+      printWindow.close();
+    };
+  };
+
+  printModal.style.display = 'none';
+});
+
+$('btnExportExcel').addEventListener('click', () => {
+  const month = $('printMonthFilter').value;
+  const recordsToExport = filterRecordsForPrint(month);
+  
+  const headers = Object.keys(recordsToExport[0] || {}).filter(key => key !== 'rowId');
+  const data = recordsToExport.map(record => {
+    const row = {};
+    headers.forEach(header => {
+      row[header] = record[header];
+    });
+    return row;
+  });
+
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Records");
+  
+  const filename = `ACTEC-Records-${month === 'all' ? 'All' : $('printMonthFilter').options[$('printMonthFilter').selectedIndex].text}.xlsx`;
+  XLSX.writeFile(wb, filename);
+
+  printModal.style.display = 'none';
+});
+
+function filterRecordsForPrint(month) {
+  let records = [...CACHE];
+  if (month !== 'all') {
+    records = records.filter(r => {
+      if (!r.Date) return false;
+      const m = String(new Date(r.Date).getMonth() + 1).padStart(2, "0");
+      return m === month;
+    });
+  }
+  return records;
+}
+
+
+/* Init */
+window.addEventListener("DOMContentLoaded",()=>{
+  loadSecurityCode();
+  loadUsers();
+  const rememberedUser = localStorage.getItem('rememberedUser');
+  if (rememberedUser && USERS[rememberedUser]) {
+    login(rememberedUser, USERS[rememberedUser].password, true);
+  } else if (Object.keys(USERS).length === 0) {
+    $('loginPage').style.display = 'flex';
+    showModal("Welcome!", "Welcome! Please create the first admin account to get started.");
+    $('createNewUserModal').style.display = 'flex';
+  } else {
+    $('loginPage').style.display = 'flex';
+  }
+});
+</script>
+</body>
+</html>
